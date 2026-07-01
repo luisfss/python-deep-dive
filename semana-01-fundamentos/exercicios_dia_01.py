@@ -16,7 +16,8 @@ def remover_duplicados_mantendo_ordem(itens: list) -> list:
     Dica: um set sozinho não preserva ordem. Pense em combinar set + list.
     """
     # TODO: implemente aqui
-    pass
+    itens = list(dict.fromkeys(itens))
+    return itens
 
 
 def contar_frequencia(palavras: list) -> dict:
@@ -27,7 +28,11 @@ def contar_frequencia(palavras: list) -> dict:
     Exemplo: ["dbt", "spark", "dbt"] -> {"dbt": 2, "spark": 1}
     """
     # TODO: implemente aqui
-    pass
+    palavras_dict = {}
+    for palavra in palavras:
+        palavras_dict[palavra] = palavras.count(palavra)
+    return palavras_dict
+
 
 
 def tem_intersecao(grupo_a: list, grupo_b: list) -> bool:
@@ -39,7 +44,15 @@ def tem_intersecao(grupo_a: list, grupo_b: list) -> bool:
     usar a estrutura certa para isso ser rápido.
     """
     # TODO: implemente aqui
-    pass
+    intersection = 0
+    for item_a in grupo_a:
+        for item_b in grupo_b:
+            if item_a == item_b:
+                intersection = intersection + 1
+    if intersection > 0:
+        return True
+    else:
+        return False
 
 
 def linha_para_tupla_imutavel(linha: dict, colunas: list) -> tuple:
@@ -54,7 +67,9 @@ def linha_para_tupla_imutavel(linha: dict, colunas: list) -> tuple:
         -> ("Luis", "Engenheiro")
     """
     # TODO: implemente aqui
-    pass
+    mytuple = tuple(linha.get(coluna) for coluna in colunas)
+    return mytuple
+
 
 
 # ----------------------------------------------------------------------------
